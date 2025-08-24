@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hello Kitty Click</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background-color: #ffeef7;
+      margin: 0;
+      padding: 20px;
+    }
+
+    #caption {
+      display: inline-block;
+      background-color: #ffb6d9;
+      color: #d63384;
+      font-size: 20px;
+      font-weight: bold;
+      padding: 15px 20px;
+      border-radius: 20px;
+      margin-bottom: 15px;
+      max-width: 90%;
+      line-height: 1.4;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    #hello-img {
+      max-width: 400px; /* tamanho maior da imagem */
+      height: auto;
+      border-radius: 10px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    #hello-img:hover {
+      transform: scale(1.05);
+    }
+
+    /* Música invisível mas funcional */
+    #bg-music {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div id="caption">Clique para mudar a Hello Kitty!</div>
+  <br>
+  <img id="hello-img" src="hello_kitty_piano.png" alt="Hello Kitty">
+
+  <!-- Música de fundo -->
+  <audio id="bg-music" autoplay loop>
+    <source src="hello_kitty_song.mp3" type="audio/mpeg">
+    Seu navegador não suporta áudio.
+  </audio>
+
+  <script>
+    const images = [
+      { 
+        src: "hello_kitty_piano.png", 
+        caption: "Ela é como um livro de muitas páginas: cada vez que você lê, descobre uma história nova." 
+      },
+      { 
+        src: "hello_kitty_cozinhando.png", 
+        caption: "Ela é como um livro de muitas páginas: cada vez que você lê, descobre uma história nova." 
+      },
+      { 
+        src: "hello_kitty_french.png", 
+        caption: "Ela é como um livro de muitas páginas: cada vez que você lê, descobre uma história nova." 
+      },
+      { 
+        src: "hello_kitty_jiujitsu.png", 
+        caption: "Ela é como um livro de muitas páginas: cada vez que você lê, descobre uma história nova." 
+      },
+      { 
+        src: "hello_kitty_medica.png", 
+        caption: "Parabéns por essa nova fase! Você desbloqueou a Hello Kitty médica." 
+      }
+    ];
+
+    let index = 0;
+    const imgElement = document.getElementById("hello-img");
+    const captionElement = document.getElementById("caption");
+    const music = document.getElementById("bg-music");
+
+    // Função para alternar imagens
+    imgElement.addEventListener("click", () => {
+      index = (index + 1) % images.length;
+      imgElement.src = images[index].src;
+      captionElement.textContent = images[index].caption;
+
+      // Garante que a música continue tocando
+      if (music.paused) {
+        music.play();
+      }
+    });
+
+    // Controle de volume e pausa via teclado (opcional)
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "m") { // tecla M pausa ou toca
+        if (music.paused) {
+          music.play();
+        } else {
+          music.pause();
+        }
+      } else if (e.key === "ArrowUp") { // aumenta volume
+        music.volume = Math.min(music.volume + 0.1, 1);
+      } else if (e.key === "ArrowDown") { // diminui volume
+        music.volume = Math.max(music.volume - 0.1, 0);
+      }
+    });
+  </script>
+</body>
+</html>
